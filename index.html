@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vibes Indicator</title>
+<style>
+body { font-family: Arial, sans-serif; background: #fafafa; text-align:center; padding:20px; }
+h1 { margin-bottom:30px; }
+
+.vibes-bar { width: 80%; height:30px; background:#eee; border-radius:15px; margin:20px auto; overflow:hidden; box-shadow:inset 0 0 5px rgba(0,0,0,0.2); }
+.vibes-fill { height:100%; width:0%; background: linear-gradient(90deg,#9b5de5,#f15bb5); border-radius:15px; transition: width 0.4s, background 0.3s; }
+
+.slider-container { margin:20px auto; width:70%; display:flex; align-items:center; justify-content:space-between; }
+.slider-label { width:150px; text-align:left; }
+input[type=range] { flex:1; margin:0 15px; }
+.gauge { width:100px; height:15px; background:#eee; border-radius:8px; overflow:hidden; }
+.fill { height:100%; width:0%; background:#5dade2; transition:width 0.3s; }
+</style>
+</head>
+<body>
+
+<h1>✨ Listener Vibes Indicator ✨</h1>
+
+<div class="vibes-bar">
+  <div class="vibes-fill" id="vibesFill"></div>
+</div>
+
+<div class="slider-container">
+  <div class="slider-label">📚 Word Complexity</div>
+  <input type="range" id="complexity" min="0" max="100" value="50">
+  <div class="gauge"><div class="fill" id="complexityGauge"></div></div>
+</div>
+
+<div class="slider-container">
+  <div class="slider-label">🎭 Tone</div>
+  <input type="range" id="tone" min="0" max="100" value="50">
+  <div class="gauge"><div class="fill" id="toneGauge"></div></div>
+</div>
+
+<div class="slider-container">
+  <div class="slider-label">📝 Diction</div>
+  <input type="range" id="diction" min="0" max="100" value="50">
+  <div class="gauge"><div class="fill" id="dictionGauge"></div></div>
+</div>
+
+<script>
+const complexity = document.getElementById('complexity');
+const tone = document.getElementById('tone');
+const diction = document.getElementById('diction');
+
+const complexityGauge = document.getElementById('complexityGauge');
+const toneGauge = document.getElementById('toneGauge');
+const dictionGauge = document.getElementById('dictionGauge');
+const vibesFill = document.getElementById('vibesFill');
+
+// Define max safe values for each slider
+const maxSafe = {
+  complexity: 80,
+  tone: 70,
+  diction: 85
+};
+
+function update() {
+  // update gauges
+  complexityGauge.style.width = complexity.value + "%";
+  toneGauge.style.width = tone.value + "%";
+  dictionGauge.style.width = diction.value + "%";
+
+  // start with normal average
+  let avg = (parseInt(complexity.value) + parseInt(tone.value) + parseInt(diction.value)) / 3;
+
+  // Check if any slider is beyond safe limit → diminish vibes
+  if(parseInt(complexity.value) > maxSafe.complexity ||
+     parseInt(tone.value) > maxSafe.tone ||
+     parseInt(diction.value) > maxSafe.diction) {
+    avg = 20; // severely diminish vibes
+  }
+
+  vibesFill.style.width = avg + "%";
+}
+
+[complexity, tone, diction].forEach(slider => slider.addEventListener('input', update));
+update();
+</script>
+
+</body>
+</html>
